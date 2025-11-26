@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+
+# Large model files
+trained_model/*.joblib
+
+# Dataset files
+*.csv

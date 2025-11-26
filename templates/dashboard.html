@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoS Detection IDS Dashboard</title>
+    <!-- Link to optional CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+        }
+        input[type=text] {
+            padding: 5px;
+            width: 200px;
+        }
+        input[type=submit] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type=submit]:hover {
+            background-color: #45a049;
+        }
+        .prediction {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 Network Intrusion Detection System</h1>
+        <p>Enter values for the following network flow features to analyze for DoS attacks:</p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            {% for feature in feature_names %}
+            <div class="form-group">
+                <label for="{{ feature }}">{{ feature }}:</label>
+                <input type="text" id="{{ feature }}" name="{{ feature }}" value="0"><br>
+            </div>
+            {% endfor %}
+            <input type="submit" value="Analyze Traffic">
+        </form>
+
+        <br>
+        <!-- This section will appear only after a prediction is made -->
+        {% if prediction_text %}
+            <div class="prediction">
+                <h3>Result: {{ prediction_text }}</h3>
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
